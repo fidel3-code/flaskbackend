@@ -150,8 +150,8 @@ def mpesa_payment():
         # GETTING THE PASSWORD
         timestamp = datetime.datetime.today().strftime('%Y%m%d%H%M%S') # Current Time
         passkey = 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919' # Passkey(Safaricom Provided)
-        business_short_code = "174379" # Test Paybile (Safaricom Provided)
-        # Combine above 3 Strings to get data variable
+        business_short_code = "174379" # Test Paybill (Safaricom Provided)
+        # Combine above 3 Strings to get data variable (password)
         data = business_short_code + passkey + timestamp
         # Encode to Base64
         encoded = base64.b64encode(data.encode())
@@ -178,7 +178,7 @@ def mpesa_payment():
         "Content-Type": "application/json"
         }
 
-        # Specify STK Push Trigger URL
+        # Specify STK Push Trigger URL (stk is a prompt)
         url = "https://sandbox.safaricom.co.ke/mpesa/stkpush/v1/processrequest"
         # Create a POST Request to above url, providing headers, payload
         # Below triggers an STK Push to the phone number indicated in the payload and the amount.
